@@ -24,7 +24,7 @@ import { exifDateTime } from '@/lib/jpeg';
 import type { Actor } from '@/lib/session';
 import { syncCatalog } from '../../prisma/catalog/sync.mjs';
 import { TINY_JPEG, withExif } from '../fixtures/jpeg';
-import { resetDatabase } from './db-reset';
+import { resetDatabase, resetDatabaseUnlimited } from './db-reset';
 
 // The photo routes check the session through Auth.js; tests replace it
 const session = vi.hoisted(() => ({ current: null as unknown }));
@@ -89,7 +89,7 @@ const consultationInput = (sheet: Partial<z.input<typeof sheetSchema>> = {}, ove
   });
 
 beforeAll(async () => {
-  await resetDatabase();
+  await resetDatabaseUnlimited();
   await syncCatalog(db);
 });
 afterAll(resetDatabase);

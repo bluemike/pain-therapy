@@ -77,10 +77,10 @@ beforeEach(() => {
 });
 
 describe('plans and usage (iteration 17)', () => {
-  it('has Freemium (20) as default and Unlimited', async () => {
+  it('has Freemium (10) as default and Unlimited', async () => {
     const plans = await listPlans();
     expect(plans.map((p) => [p.id, p.patientLimit])).toEqual([
-      ['freemium', 20],
+      ['freemium', 10],
       ['unlimited', null],
     ]);
     expect((await planUsageOf(TEST_PRACTICE_ID)).planId).toBe('freemium');
@@ -110,7 +110,7 @@ describe('plans and usage (iteration 17)', () => {
     expect(before).toBeInstanceOf(Date);
     const row = (await practicesOverview()).find((p) => p.id === TEST_PRACTICE_ID)!;
     expect(row.usage).toEqual({ patients: 1, treatments: 1, sessions: 2 });
-    expect(row.plan).toMatchObject({ id: 'freemium', patientLimit: 20, state: 'ok' });
+    expect(row.plan).toMatchObject({ id: 'freemium', patientLimit: 10, state: 'ok' });
     // A read (patient.viewed) is no change
     await new Promise((r) => setTimeout(r, 20));
     await db.auditEvent.create({ data: { userId: actor.id, userName: actor.name, action: 'patient.viewed' } });

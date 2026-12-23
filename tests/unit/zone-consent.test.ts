@@ -23,7 +23,7 @@ import { setMailer, type OutgoingMail } from '@/lib/mail';
 import type { Actor } from '@/lib/session';
 import { POST as finalizeRoute } from '@/app/api/internal/signatures/[sid]/finalize/route';
 import { POST as finalizePendingRoute } from '@/app/api/internal/signatures/finalize-pending/route';
-import { resetDatabase } from './db-reset';
+import { resetDatabase, resetDatabaseUnlimited } from './db-reset';
 
 /**
  * Iteration 5 in the practice app: invitation to sign in the patient zone (zone-consent-invitation) and the PDF of a
@@ -38,7 +38,7 @@ const ZONE = 'https://patient.example.ch';
 const ZONE_ACTOR = { id: 'patient-zone', name: 'Patienten-Zone' };
 
 let sent: OutgoingMail[] = [];
-beforeAll(resetDatabase);
+beforeAll(resetDatabaseUnlimited);
 afterAll(resetDatabase);
 beforeEach(() => {
   sent = [];

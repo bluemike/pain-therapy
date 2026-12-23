@@ -27,7 +27,7 @@ import { setMailer, type OutgoingMail } from '@/lib/mail';
 import type { Actor } from '@/lib/session';
 import { syncCatalog } from '../../prisma/catalog/sync.mjs';
 import { writePlaceholderMedia } from '../fixtures/exercise-media';
-import { resetDatabase } from './db-reset';
+import { resetDatabase, resetDatabaseUnlimited } from './db-reset';
 
 /**
  * Iteration 4 in the practice app: link to the patient zone (patient-access), link with the exercise sheet,
@@ -150,7 +150,7 @@ async function expectTokenNotStored(token: string) {
 let sent: OutgoingMail[] = [];
 
 beforeAll(async () => {
-  await resetDatabase();
+  await resetDatabaseUnlimited();
   await writePlaceholderMedia(MEDIA);
   await syncCatalog(db);
 });
