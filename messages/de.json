@@ -1233,9 +1233,9 @@
     "noChange": "noch nichts geändert",
     "idleDays": "inaktiv seit {days} Tagen",
     "plan": "Modell",
-    "planUsage": "{plan} · {count} von {limit} Patient:innen",
+    "planUsage": "{plan} · {count} von {limit} unterzeichneten Patient:innen",
     "limitReached": "Limite erreicht",
-    "countPatients": "Patient:innen",
+    "countPatients": "davon unterzeichnet",
     "countTreatments": "Behandlungen",
     "countSessions": "Sitzungen",
     "unlimited": "unbegrenzt",
@@ -1263,7 +1263,8 @@
     "flash_planUpdated": "Das Modell ist gespeichert.",
     "flash_planDeactivated": "Das Modell ist deaktiviert.",
     "flash_planActivated": "Das Modell ist wieder aktiv.",
-    "flash_invitedSmsFailed": "Die E-Mail-Einladung ist unterwegs. Die SMS konnte nicht gesendet werden."
+    "flash_invitedSmsFailed": "Die E-Mail-Einladung ist unterwegs. Die SMS konnte nicht gesendet werden.",
+    "countCreated": "Patient:innen total"
   },
   "notes": {
     "modeLabel": "Eingabe für {field}",

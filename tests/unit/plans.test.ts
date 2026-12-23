@@ -93,7 +93,7 @@ describe('plans and usage (iteration 17)', () => {
     expect(planState(999, null)).toBe('ok');
   });
 
-  it('counts only signed patients, treatments with a session and sessions not in the future', async () => {
+  it('counts signed patients for the limit, all created patients, treatments with a session and past sessions', async () => {
     const signed = await createPatient(actor, patientInput(1));
     await sign(signed.id);
     await sign(signed.id); // a second signature is the same patient
@@ -102,14 +102,14 @@ describe('plans and usage (iteration 17)', () => {
     await treatment(signed.id, []); // started, no session
     await treatment(unsigned.id, [new Date('2999-01-01T10:00:00Z')]); // only a future session
     const usage = (await usageOf([TEST_PRACTICE_ID])).get(TEST_PRACTICE_ID);
-    expect(usage).toEqual({ patients: 1, treatments: 1, sessions: 2 });
+    expect(usage).toEqual({ patients: 1, created: 2, treatments: 1, sessions: 2 });
   });
 
   it('shows usage, last sign-in and last change in the platform overview, without reads', async () => {
     const before = (await lastChangeOf([TEST_PRACTICE_ID])).get(TEST_PRACTICE_ID);
     expect(before).toBeInstanceOf(Date);
     const row = (await practicesOverview()).find((p) => p.id === TEST_PRACTICE_ID)!;
-    expect(row.usage).toEqual({ patients: 1, treatments: 1, sessions: 2 });
+    expect(row.usage).toEqual({ patients: 1, created: 2, treatments: 1, sessions: 2 });
     expect(row.plan).toMatchObject({ id: 'freemium', patientLimit: 10, state: 'ok' });
     // A read (patient.viewed) is no change
     await new Promise((r) => setTimeout(r, 20));

@@ -10,7 +10,8 @@ test.describe('plans, usage and form fields', () => {
     const usage = card.getByTestId('practice-usage');
     await expect(usage.getByText('Zuletzt angemeldet')).toBeVisible();
     await expect(usage.getByText('Zuletzt geändert')).toBeVisible();
-    await expect(usage.getByText('Patient:innen', { exact: true })).toBeVisible();
+    await expect(usage.getByText('Patient:innen total', { exact: true })).toBeVisible();
+    await expect(usage.getByText('davon unterzeichnet', { exact: true })).toBeVisible();
     await expect(usage.getByText('Sitzungen', { exact: true })).toBeVisible();
 
     const plans = page.getByTestId('plans');

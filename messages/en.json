@@ -1233,9 +1233,9 @@
     "noChange": "nothing changed yet",
     "idleDays": "inactive for {days} days",
     "plan": "Plan",
-    "planUsage": "{plan} · {count} of {limit} patients",
+    "planUsage": "{plan} · {count} of {limit} signed patients",
     "limitReached": "Limit reached",
-    "countPatients": "Patients",
+    "countPatients": "of which signed",
     "countTreatments": "Treatments",
     "countSessions": "Sessions",
     "unlimited": "unlimited",
@@ -1263,7 +1263,8 @@
     "flash_planUpdated": "The plan is saved.",
     "flash_planDeactivated": "The plan is deactivated.",
     "flash_planActivated": "The plan is active again.",
-    "flash_invitedSmsFailed": "The e-mail invitation is on its way. The text message could not be sent."
+    "flash_invitedSmsFailed": "The e-mail invitation is on its way. The text message could not be sent.",
+    "countCreated": "Patients in total"
   },
   "notes": {
     "modeLabel": "Input for {field}",
