@@ -14,7 +14,7 @@ test.describe('plans, usage and form fields', () => {
     await expect(usage.getByText('Sitzungen', { exact: true })).toBeVisible();
 
     const plans = page.getByTestId('plans');
-    await expect(plans.getByTestId('plan').filter({ hasText: 'Freemium' })).toContainText('Limite 20');
+    await expect(plans.getByTestId('plan').filter({ hasText: 'Freemium' })).toContainText('Limite 10');
     await plans.getByText('Modell anlegen', { exact: true }).first().click();
     await plans.getByLabel('Name').last().fill(`Premium ${id}`);
     await plans.getByLabel('Patientenlimite').last().fill('100');

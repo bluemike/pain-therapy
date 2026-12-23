@@ -415,7 +415,7 @@ An die Sprachdienste gehen nur die L&B-Texte, nie Patientendaten. Chrissie hört
 ## Iteration 17 (Datenschutz-Vorlage, Nutzung pro Praxis, Modelle)
 
 Keine neuen Geheimnisse und keine neue Infrastruktur. Die Migration `20261125090000_plans_consent_fields` legt die Modelle
-«Freemium» (20 Patient:innen) und «Unlimited» an, setzt `prc_falera` auf Unlimited, alle anderen Praxen auf Freemium,
+«Freemium» (20 Patient:innen, seit 23.12.2026 10) und «Unlimited» an, setzt `prc_falera` auf Unlimited, alle anderen Praxen auf Freemium,
 und füllt die verantwortliche Person mit der ersten aktiven Praxis-Admin. Die Rollenskripte geben der Patienten-Zone
 Strasse, PLZ, Ort und verantwortliche Person der Praxis frei und entziehen der Praxis-App das Schreiben in `Plan`.
 

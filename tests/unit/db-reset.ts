@@ -14,3 +14,12 @@ export async function resetDatabase() {
   await db.$executeRawUnsafe(`TRUNCATE ${tables.map((t) => `"${t.tablename}"`).join(', ')} CASCADE`);
   await db.$executeRawUnsafe(TEST_PRACTICE_SQL);
 }
+
+/**
+ * Empties the database and puts the test practice on «Unlimited», for files that create more signed patients than the
+ * Freemium limit allows (10 since 2026-12-23). Limits themselves are tested in plans.test.ts.
+ */
+export async function resetDatabaseUnlimited() {
+  await resetDatabase();
+  await db.$executeRawUnsafe(`UPDATE "Practice" SET "planId" = 'unlimited' WHERE "id" = 'prc_test'`);
+}
