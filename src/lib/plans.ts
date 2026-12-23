@@ -13,19 +13,25 @@ import type { Actor } from './session';
  * connection and return numbers only, never patient details.
  */
 
-export type Usage = { patients: number; treatments: number; sessions: number };
+/** `patients` counts towards the limit (signed); `created` is every patient record (2026-12-23, statistic only) */
+export type Usage = { patients: number; created: number; treatments: number; sessions: number };
 
 /**
  * What counts (design D5): a patient once a consent form is signed (also when deactivated later), a treatment once it
  * has a session, a session once saved with a date not in the future. Started records do not count.
  */
 export async function usageOf(practiceIds: string[], now = new Date()): Promise<Map<string, Usage>> {
-  const out = new Map<string, Usage>(practiceIds.map((id) => [id, { patients: 0, treatments: 0, sessions: 0 }]));
+  const out = new Map<string, Usage>(
+    practiceIds.map((id) => [id, { patients: 0, created: 0, treatments: 0, sessions: 0 }]),
+  );
   if (!practiceIds.length) return out;
-  const [patients, treatments, sessions] = await Promise.all([
+  const [patients, created, treatments, sessions] = await Promise.all([
     rawDb.$queryRaw<{ practiceId: string; n: bigint }[]>`
       SELECT "practiceId", COUNT(DISTINCT "patientId") AS n FROM "SignatureSession"
       WHERE status = 'SIGNED' AND "practiceId" = ANY(${practiceIds}) GROUP BY "practiceId"`,
+    // Every patient record, also without signature and deactivated (statistic only, not the limit)
+    rawDb.$queryRaw<{ practiceId: string; n: bigint }[]>`
+      SELECT "practiceId", COUNT(*) AS n FROM "Patient" WHERE "practiceId" = ANY(${practiceIds}) GROUP BY "practiceId"`,
     rawDb.$queryRaw<{ practiceId: string; n: bigint }[]>`
       SELECT t."practiceId", COUNT(*) AS n FROM "Treatment" t
       WHERE t."practiceId" = ANY(${practiceIds})
@@ -36,6 +42,7 @@ export async function usageOf(practiceIds: string[], now = new Date()): Promise<
       WHERE "practiceId" = ANY(${practiceIds}) AND at <= ${now} GROUP BY "practiceId"`,
   ]);
   for (const r of patients) out.get(r.practiceId)!.patients = Number(r.n);
+  for (const r of created) out.get(r.practiceId)!.created = Number(r.n);
   for (const r of treatments) out.get(r.practiceId)!.treatments = Number(r.n);
   for (const r of sessions) out.get(r.practiceId)!.sessions = Number(r.n);
   return out;

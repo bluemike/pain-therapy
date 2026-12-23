@@ -48,6 +48,10 @@ export function PracticeUsage({ p, t }: { p: Overview; t: T }) {
       ) : null}
       <div className="usage-stats">
         <div>
+          <b>{p.usage.created}</b>
+          <span>{t('countCreated')}</span>
+        </div>
+        <div>
           <b>{p.usage.patients}</b>
           <span>{t('countPatients')}</span>
         </div>
